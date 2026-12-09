@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/color_background"
+    android:orientation="vertical"
+    tools:context=".JudgmentDetailActivity">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:title="رای"
+        app:titleTextColor="@android:color/white"
+        app:navigationIcon="?attr/homeAsUpIndicator" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/activity_margin">
+
+            <TextView
+                android:id="@+id/tv_detail_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="عنوان رای"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="@color/color_primary"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:id="@+id/tv_detail_meta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="موضوع: —  |  مرجع: —  |  تاریخ: —"
+                android:textSize="13sp"
+                android:textColor="@color/color_text_secondary"
+                android:layout_marginBottom="16dp" />
+
+            <TextView
+                android:id="@+id/tv_detail_articles"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="مواد: —"
+                android:textSize="13sp"
+                android:textColor="@color/color_accent"
+                android:layout_marginBottom="16dp" />
+
+            <TextView
+                android:id="@+id/tv_detail_fulltext_label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/detail_full_text"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:textColor="@color/color_text_primary"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:id="@+id/tv_detail_text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="متن رای..."
+                android:textSize="15sp"
+                android:textColor="@color/color_text_primary"
+                android:layout_marginBottom="20dp"
+                android:lineSpacingExtra="4sp"
+                android:textIsSelectable="true" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="12dp">
+
+                <Button
+                    android:id="@+id/btn_detail_copy"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/detail_copy"
+                    style="@style/Widget.AraeGhazaei.Button"
+                    android:layout_marginRight="4dp" />
+
+                <Button
+                    android:id="@+id/btn_detail_share"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/detail_share"
+                    style="@style/Widget.AraeGhazaei.Button"
+                    android:layout_marginLeft="4dp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tv_detail_related_label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/detail_related"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:textColor="@color/color_text_primary"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:id="@+id/tv_detail_related"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/detail_no_related"
+                android:textSize="14sp"
+                android:textColor="@color/color_text_secondary"
+                android:layout_marginBottom="24dp" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

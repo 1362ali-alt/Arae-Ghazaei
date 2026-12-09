@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    style="@style/Widget.AraeGhazaei.Card"
+    android:layout_marginLeft="@dimen/activity_margin"
+    android:layout_marginRight="@dimen/activity_margin"
+    android:layout_marginBottom="@dimen/card_margin"
+    android:foreground="?attr/selectableItemBackground"
+    android:clickable="true"
+    android:focusable="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/card_padding">
+
+        <TextView
+            android:id="@+id/tv_item_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="عنوان رای"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="@color/color_primary"
+            android:layout_marginBottom="4dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="4dp">
+
+            <TextView
+                android:id="@+id/tv_item_subject_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="موضوع: "
+                android:textSize="13sp"
+                android:textColor="@color/color_text_secondary"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tv_item_subject"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="—"
+                android:textSize="13sp"
+                android:textColor="@color/color_text_secondary"
+                android:layout_marginStart="2dp"
+                android:maxWidth="220dp"
+                android:ellipsize="end"
+                android:singleLine="true" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tv_item_court_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="مرجع: "
+                android:textSize="13sp"
+                android:textColor="@color/color_text_secondary"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tv_item_court"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="—"
+                android:textSize="13sp"
+                android:textColor="@color/color_text_secondary"
+                android:layout_marginStart="2dp"
+                android:maxWidth="180dp"
+                android:ellipsize="end"
+                android:singleLine="true" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/tv_item_date"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="—"
+                android:textSize="13sp"
+                android:textColor="@color/color_text_secondary" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_item_articles"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="مواد: —"
+            android:textSize="13sp"
+            android:textColor="@color/color_accent"
+            android:layout_marginTop="6dp"
+            android:maxLines="2"
+            android:ellipsize="end" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

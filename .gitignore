@@ -1,0 +1,38 @@
+*.apk
+*.aab
+
+# Downloaded source dataset (not part of the repo)
+google_drive/
+*.xlsx
+
+# Built application files
+*.apk
+*.aab
+
+# Prebuilt app database asset (hosted as a GitHub Release asset, downloaded at build time)
+app/src/main/assets/*.db
+app/src/main/assets/*.gz
+
+# Gradle
+.gradle/
+build/
+
+# Local config
+local.properties
+
+# Android Studio / IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Keystore
+*.jks
+*.keystore
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
