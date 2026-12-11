@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Light theme -->
+    <style name="Theme.AraeGhazaei" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/color_primary</item>
+        <item name="colorPrimaryDark">@color/color_primary_dark</item>
+        <item name="colorSecondary">@color/color_accent</item>
+        <item name="android:windowBackground">@color/color_background</item>
+        <item name="colorSurface">@color/color_surface</item>
+        <item name="colorOnPrimary">@color/color_on_primary</item>
+        <item name="colorOnSecondary">@color/color_on_primary</item>
+        <item name="android:textColorPrimary">@color/color_text_primary</item>
+        <item name="android:textColorSecondary">@color/color_text_secondary</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.AraeGhazaei.Dialog</item>
+        <item name="android:layoutDirection">rtl</item>
+    </style>
+
+    <!-- Dark theme (values-night will override) -->
+    <style name="Theme.AraeGhazaei.Dark" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:layoutDirection">rtl</item>
+        <item name="colorPrimary">#0E7C7B</item>
+        <item name="colorPrimaryDark">#0C5A5A</item>
+        <item name="colorSecondary">@color/color_accent</item>
+        <item name="android:windowBackground">@color/color_dark_background</item>
+        <item name="colorSurface">@color/color_dark_surface</item>
+        <item name="colorOnPrimary">@color/color_on_primary</item>
+        <item name="colorOnSecondary">@color/color_on_primary</item>
+        <item name="android:textColorPrimary">@color/color_dark_text_primary</item>
+        <item name="android:textColorSecondary">@color/color_dark_text_secondary</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.AraeGhazaei.Dialog</item>
+    </style>
+
+    <style name="Theme.AraeGhazaei.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+
+    <style name="Theme.AraeGhazaei.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
+    <style name="Theme.AraeGhazaei.PopupOverlay" parent="ThemeOverlay.AppCompat.Light" />
+
+    <style name="ThemeOverlay.AraeGhazaei.Dialog" parent="ThemeOverlay.MaterialComponents.MaterialAlertDialog">
+        <item name="colorPrimary">@color/color_primary</item>
+        <item name="colorSecondary">@color/color_accent</item>
+    </style>
+</resources>

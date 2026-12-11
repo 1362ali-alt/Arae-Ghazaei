@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark theme overrides -->
+    <style name="Theme.AraeGhazaei" parent="Theme.AraeGhazaei.Dark">
+    </style>
+</resources>

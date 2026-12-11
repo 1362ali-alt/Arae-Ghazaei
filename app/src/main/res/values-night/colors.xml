@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark theme colors -->
+    <color name="color_background">#121212</color>
+    <color name="color_surface">#1E1E1E</color>
+    <color name="color_text_primary">#E0E0E0</color>
+    <color name="color_text_secondary">#B0B0B0</color>
+    <color name="color_text_hint">#9E9E9E</color>
+    <color name="color_divider">#333333</color>
+    <color name="color_chip_bg">#2A2A2A</color>
+    <color name="color_chip_text">#BBDEFB</color>
+    <color name="color_primary">#0E7C7B</color>
+    <color name="color_primary_dark">#0C5A5A</color>
+    <color name="color_accent">#0E7C7B</color>
+    <color name="color_on_primary">#FFFFFF</color>
+    <color name="color_error">#CF6679</color>
+    <color name="color_success">#69F0AE</color>
+    <color name="window_background">#121212</color>
+</resources>

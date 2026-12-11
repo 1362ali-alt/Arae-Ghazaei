@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">آرای قضایی</string>
+
+    <string name="nav_home">خانه</string>
+    <string name="nav_search">جستجو</string>
+    <string name="nav_add">افزودن رای</string>
+    <string name="nav_compare">مطابقت با قانون</string>
+    <string name="nav_share">اشتراک‌گذاری</string>
+    <string name="nav_about">درباره</string>
+    <string name="nav_browse">دش Browse — شاخه‌بندی موضوعی</string>
+
+    <string name="welcome_title">آرای قضایی کشور</string>
+    <string name="welcome_subtitle">دسترسی سریع به ۴۶٬۶۱۶ رای قضایی با استخراج مواد قانونی</string>
+    <string name="stat_judgments">تعداد رای‌ها</string>
+    <string name="stat_articles">مواد استخراج‌شده</string>
+    <string name="stat_laws">قوانین استخراج‌شده</string>
+    <string name="btn_search_subject">جستجو بر اساس موضوع</string>
+    <string name="btn_search_article">جستجو بر اساس ماده</string>
+    <string name="btn_search_law">جستجو بر اساس قانون</string>
+    <string name="btn_add_judgment">افزودن رای جدید</string>
+    <string name="btn_compare_laws">مطابقت رای با قانون</string>
+
+    <string name="btn_share">اشتراک‌گذاری رای</string>
+<string name="share_app_intro">معرفی برنامه</string>
+    <string name="search_hint">کلیدواژه، موضوع، شماره ماده یا نام قانون…</string>
+    <string name="search_by">جستجو در:</string>
+    <string name="search_all">همه موارد</string>
+    <string name="search_subject">موضوع</string>
+    <string name="search_article">شماره ماده</string>
+    <string name="search_law">نام قانون</string>
+    <string name="search_text">متن رای</string>
+    <string name="btn_find">جستجو</string>
+    <string name="results_found">رای یافت شد</string>
+    <string name="results_found_count">%d رای یافت شد</string>
+    <string name="results_no_match">هیچ رای‌ای یافت نشد.</string>
+    <string name="result_judgment">رای</string>
+    <string name="result_subject">موضوع:</string>
+    <string name="result_court">مرجع:</string>
+    <string name="result_date">تاریخ:</string>
+    <string name="result_articles">مواد:</string>
+    <string name="result_laws">قوانین:</string>
+    <string name="detail_full_text">متن کامل رای</string>
+    <string name="detail_copy">کپی متن</string>
+    <string name="detail_share">اشتراک‌گذاری</string>
+    <string name="detail_related">رای‌های مرتبط (ماده مشترک)</string>
+    <string name="detail_no_related">رای مرتبطی ثبت نشده است.</string>
+    <string name="add_title">افزودن رای جدید</string>
+    <string name="add_title_label">عنوان / موضوع</string>
+    <string name="add_court_label">مرجع رسیدگی</string>
+    <string name="add_date_label">تاریخ</string>
+    <string name="add_laws_label">قوانین مرتبط (با کاما)</string>
+    <string name="add_articles_label">مواد قانونی (با کاما)</string>
+    <string name="add_text_label">متن کامل رای</string>
+    <string name="add_btn_save">ذخیره رای</string>
+    <string name="add_saved">رای با موفقیت ذخیره شد.</string>
+    <string name="add_error">لطفاً عنوان و متن رای را پر کنید.</string>
+    <string name="compare_title">مطابقت رای با قانون</string>
+    <string name="compare_law_hint">نام قانون (مثل قانون مجازات اسلامی)</string>
+    <string name="compare_article_hint">شماره ماده (مثل ۳۵۸)</string>
+    <string name="compare_btn">نمایش رای‌های مرتبط</string>
+    <string name="about_title">درباره برنامه</string>
+    <string name="about_text">
+        برنامه آرای قضایی — ابزار قاضیان و وکلا.
+        تمام داده‌ها از فایل "دانلود کامل آرای قضایی (1).xlsx" استخراج شده‌اند.
+        ویژگی‌ها: جستجو موضوعی و بر اساس ماده، افزودن رای، اشتراک‌گذاری شبکه‌های اجتماعی، مطابقت با قانون.
+    </string>
+    <string name="msg_copied">متن کپی شد.</string>
+    <string name="msg_no_data">داده‌ای موجود نیست.</string>
+    <string name="msg_loading">در حال بارگذاری…</string>
+    <string name="db_preparing">در حال آماده‌سازی پایگاه داده… (یک‌باره)</string>
+
+    <!-- Settings -->
+    <string name="settings_title">تنظیمات</string>
+    <string name="settings_dark_mode">حالت شب</string>
+    <string name="settings_dark_mode_summary">استفاده از تم تاریک برای خواندن راحت‌تر در شب</string>
+    <string name="settings_font_size">اندازه فونت</string>
+    <string name="settings_font_size_summary">اندازه متن را برای خواندن آسان‌تر تنظیم کنید</string>
+    <string name="font_size_small">کوچک</string>
+    <string name="font_size_normal">معمولی</string>
+    <string name="font_size_large">بزرگ</string>
+    <string name="font_size_extra_large">بسیار بزرگ</string>
+
+    <!-- Legal disclaimer -->
+    <string name="disclaimer_title">هشدار حقوقی</string>
+    <string name="disclaimer_text">
+        این برنامه صرفاً ابزاری برای مرجعگیری است و جایگزین مشاوره حقوقی حرفه‌ای نیست.
+        دادنامه‌های نمایش داده شده ممکن است منسوخ، تجدیدنظر شده یا تغییر یافته باشند.
+        استفاده از این داده‌ها درprusک поздával العملية حقوقی بر عهده کاربر است.
+        برنامه تعهدی قاطعیت ندارد.
+    </string>
+    <string name="about_data_source">منبع داده: فایل «دانلود کامل آرای قضایی (1).xlsx»</string>
+    <string name="about_stats_prefix">تعداد رای‌ها: </string>
+    <string name="about_articles_prefix">مواد استخراج‌شده: </string>
+</resources>
