@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Light theme -->
+    <color name="color_primary">#1F3A5F</color>
+    <color name="color_primary_dark">#162C4A</color>
+    <color name="color_accent">#0E7C7B</color>
+    <color name="color_background">#F5F7FA</color>
+    <color name="color_surface">#FFFFFF</color>
+    <color name="color_text_primary">#212121</color>
+    <color name="color_text_secondary">#616161</color>
+    <color name="color_text_hint">#9E9E9E</color>
+    <color name="color_divider">#E0E0E0</color>
+    <color name="color_chip_bg">#E3F2FD</color>
+    <color name="color_chip_text">#0D47A1</color>
+    <color name="color_error">#B3261E</color>
+    <color name="color_success">#2E7D32</color>
+    <color name="color_primary_text">#212121</color>
+    <color name="color_secondary_text">#757575</color>
+    <color name="window_background">#FFFFFF</color>
+    <color name="color_on_primary">#FFFFFF</color>
+
+    <!-- Dark theme -->
+    <color name="color_dark_background">#121212</color>
+    <color name="color_dark_surface">#1E1E1E</color>
+    <color name="color_dark_text_primary">#E0E0E0</color>
+    <color name="color_dark_text_secondary">#B0B0B0</color>
+    <color name="color_dark_divider">#333333</color>
+    <color name="color_dark_chip_bg">#2A2A2A</color>
+</resources>

@@ -1,0 +1,39 @@
+*.apk
+*.aab
+
+# Downloaded source dataset (not part of the repo)
+google_drive/
+*.xlsx
+
+# Built application files
+*.apk
+*.aab
+
+# Uncompressed database (build artifact - do not commit)
+judgments.db
+
+# (db.gz is committed as the app's core data asset so builds are self-contained)
+
+# Gradle
+.gradle/
+build/
+
+# Local config
+local.properties
+
+# Android Studio / IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Keystore
+*.jks
+*.keystore
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

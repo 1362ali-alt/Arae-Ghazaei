@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark theme overrides -->
+    <style name="Theme.AraeGhazaei" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">#0E7C7B</item>
+        <item name="colorPrimaryDark">#0C5A5A</item>
+        <item name="colorSecondary">#BBDEFB</item>
+        <item name="android:windowBackground">@color/color_dark_background</item>
+        <item name="colorSurface">@color/color_dark_surface</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="android:textColorPrimary">@color/color_dark_text_primary</item>
+        <item name="android:textColorSecondary">@color/color_dark_text_secondary</item>
+    </style>
+</resources>

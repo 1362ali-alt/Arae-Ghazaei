@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_all"
+        android:title="@string/search_all"
+        app:showAsAction="ifRoom|withText" />
+
+    <item
+        android:id="@+id/action_subject"
+        android:title="@string/search_subject"
+        app:showAsAction="ifRoom|withText" />
+
+    <item
+        android:id="@+id/action_article"
+        android:title="@string/search_article"
+        app:showAsAction="ifRoom|withText" />
+
+    <item
+        android:id="@+id/action_law"
+        android:title="@string/search_law"
+        app:showAsAction="ifRoom|withText" />
+
+    <item
+        android:id="@+id/action_text"
+        android:title="@string/search_text"
+        app:showAsAction="ifRoom|withText" />
+
+</menu>

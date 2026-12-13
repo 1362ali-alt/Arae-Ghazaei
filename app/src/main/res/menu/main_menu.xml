@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_browse"
+        android:title="@string/nav_browse"
+        app:showAsAction="ifRoom|withText" />
+
+    <item
+        android:id="@+id/action_add"
+        android:title="@string/btn_add_judgment"
+        app:showAsAction="ifRoom|withText" />
+
+    <item
+        android:id="@+id/action_compare"
+        android:title="@string/btn_compare_laws"
+        app:showAsAction="ifRoom|withText" />
+
+    <item
+        android:id="@+id/action_share_app"
+        android:title="@string/share_app_intro"
+        app:showAsAction="ifRoom|withText" />
+
+    <item
+        android:id="@+id/action_settings"
+        android:title="@string/settings_title"
+        app:showAsAction="ifRoom|withText" />
+
+    <item
+        android:id="@+id/action_about"
+        android:title="@string/nav_about"
+        app:showAsAction="ifRoom|withText" />
+
+</menu>
