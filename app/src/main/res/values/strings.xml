@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">آرای قضایی</string>
+    <string name="search_hint">جستجو در آرای قضایی…</string>
+    <string name="favorites">علاقه‌مندی‌ها</string>
+    <string name="categories">دسته‌بندی‌ها</string>
+    <string name="articles">مواد قانونی</string>
+    <string name="about">درباره برنامه</string>
+    <string name="share">اشتراک‌گذاری</string>
+    <string name="copy">کپی</string>
+    <string name="empty">نتیجه‌ای پیدا نشد</string>
+    <string name="about_body">«آرای قضایی» یک سامانه آفلاین جستجو در ۴۶٬۸۳۹ رای دیوان عالی کشور است.
+
+ویژگی‌ها:
+• جستجوی آنی در متن کامل آرا، شماره پرونده، طرفین، مرجع رسیدگی، قاضی و مواد قانونی
+• دسته‌بندی خودکار به هفت گروه: کیفری، مدنی، خانواده، ثبتی، اداری، کار و متفرقه
+• جستجو بر اساس ماده قانونی و نمایش آرای مرتبط
+• علاقه‌مندی‌ها، کپی و اشتراک‌گذاری متن رای
+• کاملاً آفلاین؛ بدون نیاز به اینترنت
+
+پایگاه داده در اولین اجرا یک بار روی گوشی آماده می‌شود و پس از آن برنامه بدون تأخیر باز می‌شود.</string>
+</resources>
