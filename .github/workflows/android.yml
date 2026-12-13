@@ -66,8 +66,19 @@ jobs:
           cp $(find app/build/outputs/apk -name '*.apk' | head -1) out/Arae-Ghazaei.apk
           ls -la out
 
+      - name: Flush build log (inline, so it is visible in the job log)
+        if: failure()
+        run: |
+          for f in /tmp/build.log /tmp/build2.log; do
+            if [ -f "$f" ]; then
+              echo "########## $f"
+              tail -n 250 "$f"
+            fi
+          done
+
       - name: Create issue with build log
         if: failure()
+        continue-on-error: true
         uses: actions/github-script@v7
         with:
           script: |

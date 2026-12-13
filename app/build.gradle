@@ -22,7 +22,6 @@ android {
         release {
             // کلید ثابت برنامه تا نسخه‌های بعدی روی نصب فعلی به‌روزرسانی شوند
             storeFile file('keystore/release.jks')
-            storeType 'PKCS12'
             storePassword 'araeghazaei'
             keyAlias 'arae'
             keyPassword 'araeghazaei'

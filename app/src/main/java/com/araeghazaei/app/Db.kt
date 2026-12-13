@@ -103,12 +103,12 @@ class Db private constructor(private val helper: Helper) {
                 '\u200c', '\u200f', '\u200e' -> ' '
                 in '۰'..'۹' -> '0' + (ch - '۰')
                 in '٠'..'٩' -> '0' + (ch - '٠')
-                in '\u064B'..'\u0652', '\u0670' -> ' '
+                in '\u064B'..'\u0652' -> ' '
                 else -> ch
             }
             sb.append(mapped)
         }
-        return sb.toString().replace(Regex("\\s+"), " ").trim()
+        return sb.toString().trim().replace(Regex("[ ]{2,}"), " ")
     }
 
     /** جستجوی ساده: همه واژه‌ها باید در سرآیند یا متن رای باشند. */
