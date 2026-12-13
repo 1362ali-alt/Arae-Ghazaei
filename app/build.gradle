@@ -18,16 +18,25 @@ android {
         resConfigs 'fa', 'en'
     }
 
+    signingConfigs {
+        release {
+            // کلید ثابت برنامه تا نسخه‌های بعدی روی نصب فعلی به‌روزرسانی شوند
+            storeFile file('keystore/release.jks')
+            storeType 'PKCS12'
+            storePassword 'araeghazaei'
+            keyAlias 'arae'
+            keyPassword 'araeghazaei'
+        }
+    }
+
     buildTypes {
         debug {
-            applicationIdSuffix ''
             minifyEnabled false
         }
         release {
             minifyEnabled false
             shrinkResources false
-            // برای توزیع غیررسمی با کلید دیباگ امضا می‌شود تا همیشه قابل نصب باشد
-            signingConfig signingConfigs.debug
+            signingConfig signingConfigs.release
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }

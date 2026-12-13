@@ -20,6 +20,9 @@ captures/
 .externalNativeBuild/
 .cxx/
 
+# Release signing key is intentionally committed so CI can sign stable builds
+# (key: app/keystore/release.jks)
+
 # OS
 .DS_Store
 Thumbs.db
