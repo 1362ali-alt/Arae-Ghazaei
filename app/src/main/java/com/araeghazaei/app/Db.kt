@@ -18,13 +18,14 @@ import kotlinx.coroutines.withContext
  */
 class Db private constructor(private val helper: Helper) {
 
-    class Helper(context: Context) : SQLiteOpenHelper(context, DB_NAME, null, DB_VERSION) {
+    class Helper(val appContext: Context) :
+        SQLiteOpenHelper(appContext, DB_NAME, null, DB_VERSION) {
         override fun onCreate(db: SQLiteDatabase) = Unit
         override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) = Unit
     }
 
     private val db: SQLiteDatabase get() = helper.readableDatabase
-    private val app = helper.context.applicationContext
+    private val app: Context = helper.appContext
     private val prefs = app.getSharedPreferences("arae_prefs", Context.MODE_PRIVATE)
 
     // ---------------------------------------------------------------- آماده‌سازی
