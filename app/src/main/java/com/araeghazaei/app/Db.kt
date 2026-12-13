@@ -87,6 +87,30 @@ class Db private constructor(private val helper: Helper) {
 
     private fun esc(q: String) = q.replace("'", "''").trim()
 
+    /**
+     * یکسان‌سازی واژه جستجو با متن ایندکس‌شده:
+     *  - ی/ک عربی → فارسی
+     *  - ارقام فارسی/عربی → لاتین
+     *  - حذف نیم‌فاصله و تبدیل به فاصله
+     *  - حذف اعراب
+     */
+    private fun normQuery(q: String): String {
+        val sb = StringBuilder(q.length)
+        for (ch in q) {
+            val mapped = when (ch) {
+                'ي' -> 'ی'; 'ك' -> 'ک'; 'ة' -> 'ه'; 'ۀ' -> 'ه'
+                'أ', 'إ', 'ٱ' -> 'ا'
+                '\u200c', '\u200f', '\u200e' -> ' '
+                in '۰'..'۹' -> '0' + (ch - '۰')
+                in '٠'..'٩' -> '0' + (ch - '٠')
+                in '\u064B'..'\u0652', '\u0670' -> ' '
+                else -> ch
+            }
+            sb.append(mapped)
+        }
+        return sb.toString().replace(Regex("\\s+"), " ").trim()
+    }
+
     /** جستجوی ساده: همه واژه‌ها باید در سرآیند یا متن رای باشند. */
     fun search(
         query: String,
@@ -96,20 +120,13 @@ class Db private constructor(private val helper: Helper) {
         offset: Int = 0
     ): List<Judgment> {
         val where = StringBuilder("1=1")
-        val args = ArrayList<String>()
 
-        val terms = query.split(' ', '\u200c', '،', ',').map { it.trim() }.filter { it.length >= 1 }
+        val terms = normQuery(query)
+            .split(' ', '،', ',').map { it.trim() }.filter { it.isNotEmpty() }
         for (t in terms) {
             val safe = esc(t)
-            val digits = t.replace(Regex("[^0-9۰-۹]"), "")
-                .map { if (it in '۰'..'۹') '0' + (it - '۰') else it }
-                .joinToString("")
-                .trimStart('0')
-            var articleClause = ""
-            if (digits.isNotEmpty() && digits.length <= 4) {
-                articleClause =
-                    " OR (',' || REPLACE(j.articles,' ','') || ',') LIKE '%,$digits,%'"
-            }
+            val articleClause =
+                " OR (',' || REPLACE(j.articles,' ','') || ',') LIKE '%,$safe,%'"
             where.append(
                 " AND (h.head LIKE '%$safe%' OR j.case_number LIKE '%$safe%' " +
                     "OR j.parties LIKE '%$safe%' OR j.subject LIKE '%$safe%' " +
@@ -143,7 +160,9 @@ class Db private constructor(private val helper: Helper) {
         """
         val out = ArrayList<Judgment>(limit)
         db.rawQuery(sql, null).use { c ->
-            while (c.moveToNext()) out.add(readLight(c))
+            while (c.moveToNext()) {
+                out.add(readLight(c))
+            }
         }
         return out
     }

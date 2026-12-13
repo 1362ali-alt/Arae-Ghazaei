@@ -324,7 +324,7 @@ def main():
                          r['judges'], '، '.join(r['articles']), '، '.join(r['laws']),
                          r['summary']])
         rows.append((i, r['caseNumber'], r['parties'], r['subject'], r['court'], r['judges'],
-                     '، '.join(r['articles']), '، '.join(r['laws']),
+                     ','.join(r['articles']), '، '.join(r['laws']),
                      r['category'], r['summary'], r['fullContent'], r['length'], head))
         for a in r['articles']:
             art_counter[a] = art_counter.get(a, 0) + 1
@@ -341,7 +341,7 @@ def main():
                      sorted(art_counter.items(), key=lambda x: -x[1]))
     con.executemany('INSERT INTO meta (key, value) VALUES (?,?)', [
         ('count', str(len(rows))),
-        ('version', '3'),
+        ('version', '4'),
         ('built', '2026-12-13'),
     ])
     con.commit()
