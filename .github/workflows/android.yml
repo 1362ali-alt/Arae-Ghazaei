@@ -45,26 +45,23 @@ jobs:
         with:
           gradle-version: 8.4
 
-      - name: Build release APK (falls back to debug signing)
+      - name: Build signed release APK
         run: |
-          set -o pipefail
           gradle assembleRelease --stacktrace --no-daemon > /tmp/build.log 2>&1 || {
-            echo "---- release build failed, tail of log ----"
-            tail -n 120 /tmp/build.log
-            echo "---- retrying as debug ----"
-            gradle assembleDebug --stacktrace --no-daemon > /tmp/build2.log 2>&1 || {
-              tail -n 200 /tmp/build2.log
-              exit 1
-            }
+            echo "---- build failed, tail of log ----"
+            tail -n 250 /tmp/build.log
+            exit 1
           }
 
       - name: Collect APK
         run: |
           mkdir -p out
-          find app/build/outputs/apk -name '*.apk' -print
-          cp $(find app/build/outputs/apk -name 'app-release.apk' | head -1) out/Arae-Ghazaei.apk 2>/dev/null || \
-          cp $(find app/build/outputs/apk -name '*.apk' | head -1) out/Arae-Ghazaei.apk
+          APK=$(find app/build/outputs/apk/release -name '*.apk' | head -1)
+          echo "found: $APK"
+          test -n "$APK"
+          cp "$APK" out/Arae-Ghazaei.apk
           ls -la out
+          unzip -l out/Arae-Ghazaei.apk | grep -E 'assets/|classes' | head
 
       - name: Flush build log (inline, so it is visible in the job log)
         if: failure()
