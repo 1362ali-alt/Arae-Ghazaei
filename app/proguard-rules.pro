@@ -1,0 +1,2 @@
+-keep class com.araeghazaei.app.** { *; }
+-dontwarn kotlinx.coroutines.**

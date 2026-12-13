@@ -1,0 +1,104 @@
+name: Build Arae-Ghazaei APK
+
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # برای ساخت Release و آپلود APK
+      issues: write     # برای ثبت لاگ در صورت خطا
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Install Android SDK command-line tools
+        run: |
+          SDK=$HOME/android-sdk
+          mkdir -p "$SDK/cmdline-tools"
+          cd "$SDK/cmdline-tools"
+          curl -fsSL --max-time 180 -o tools.zip https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
+          unzip -q tools.zip
+          mv cmdline-tools latest
+          rm -f tools.zip
+          echo "ANDROID_HOME=$SDK" >> $GITHUB_ENV
+          echo "ANDROID_SDK_ROOT=$SDK" >> $GITHUB_ENV
+
+      - name: Install platform and build-tools
+        run: |
+          mkdir -p "$HOME/.android"
+          touch "$HOME/.android/repositories.cfg"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" \
+            "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: 8.4
+
+      - name: Build release APK (falls back to debug signing)
+        run: |
+          set -o pipefail
+          gradle assembleRelease --stacktrace --no-daemon > /tmp/build.log 2>&1 || {
+            echo "---- release build failed, tail of log ----"
+            tail -n 120 /tmp/build.log
+            echo "---- retrying as debug ----"
+            gradle assembleDebug --stacktrace --no-daemon > /tmp/build2.log 2>&1 || {
+              tail -n 200 /tmp/build2.log
+              exit 1
+            }
+          }
+
+      - name: Collect APK
+        run: |
+          mkdir -p out
+          find app/build/outputs/apk -name '*.apk' -print
+          cp $(find app/build/outputs/apk -name 'app-release.apk' | head -1) out/Arae-Ghazaei.apk 2>/dev/null || \
+          cp $(find app/build/outputs/apk -name '*.apk' | head -1) out/Arae-Ghazaei.apk
+          ls -la out
+
+      - name: Create issue with build log
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            let log = '';
+            for (const p of ['/tmp/build.log', '/tmp/build2.log']) {
+              if (fs.existsSync(p)) log += '\n\n### ' + p + '\n```\n' + fs.readFileSync(p, 'utf8').slice(-50000) + '\n```';
+            }
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: 'APK build error (run ' + context.runId + ')',
+              body: log || 'no log'
+            });
+
+      - name: Upload APK artifact
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Arae-Ghazaei-apk
+          path: out/Arae-Ghazaei.apk
+          retention-days: 30
+
+      - name: Publish APK to release
+        if: success()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-latest
+          name: نسخه نصبی آرای قضایی (آخرین ساخت)
+          body: |
+            فایل APK آماده نصب برنامه «آرای قضایی» — ۴۶٬۸۳۹ رای قضایی، جستجوی کامل متن،
+            دسته‌بندی، جستجو بر اساس ماده قانونی، علاقه‌مندی و اشتراک‌گذاری. کاملاً آفلاین.
+          files: out/Arae-Ghazaei.apk
+          make_latest: true
